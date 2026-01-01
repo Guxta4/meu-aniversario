@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contagem Regressiva</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #00ff88, #004d2b);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #ffffff;
+    }
+
+    .countdown {
+      width: 90%;
+      max-width: 700px;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+      padding: 35px 45px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0, 255, 136, 0.7);
+      animation: pulse 2.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 45px rgba(0, 255, 136, 0.9);
+      }
+      100% {
+        box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+      }
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      font-size: 30px;
+      letter-spacing: 1px;
+    }
+
+    /* ===== Barra de progresso ===== */
+    .progress-container {
+      width: 100%;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50px;
+      overflow: hidden;
+      margin-bottom: 25px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00ff88, #00cc66);
+      box-shadow: 0 0 15px #00ff88;
+      transition: width 0.8s ease;
+    }
+
+    .time {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 20px;
+    }
+
+    .box {
+      background: rgba(0, 255, 136, 0.15);
+      border: 1px solid rgba(0, 255, 136, 0.4);
+      border-radius: 15px;
+      padding: 18px 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .box:hover {
+      transform: scale(1.08);
+    }
+
+    .box span {
+      font-size: 38px;
+      font-weight: bold;
+      display: block;
+      text-shadow: 0 0 10px #00ff88;
+    }
+
+    .box small {
+      font-size: 14px;
+      opacity: 0.9;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="countdown">
+    <h1>Contagem Regressiva</h1>
+
+    <!-- Barra de progresso -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="time">
+      <div class="box">
+        <span id="months">0</span>
+        <small>Meses</small>
+      </div>
+
+      <div class="box">
+        <span id="days">0</span>
+        <small>Dias</small>
+      </div>
+
+      <div class="box">
+        <span id="hours">0</span>
+        <small>Horas</small>
+      </div>
+
+      <div class="box">
+        <span id="minutes">0</span>
+        <small>Minutos</small>
+      </div>
+
+      <div class="box">
+        <span id="seconds">0</span>
+        <small>Segundos</small>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Data inicial (agora)
+    const start = new Date();
+
+    // Data final: 26/04/2026 17:45 Brasília (UTC-3)
+    const target = new Date("2026-04-26T20:45:00Z");
+
+    function atualizarContagem() {
+      const now = new Date();
+
+      if (now >= target) {
+        document.querySelector("h1").innerText = "O tempo chegou! 🎉";
+        document.querySelectorAll(".box span").forEach(el => el.innerText = "0");
+        document.getElementById("progressBar").style.width = "100%";
+        return;
+      }
+
+      const totalDuration = target - start;
+      const elapsed = now - start;
+      const progress = (elapsed / totalDuration) * 100;
+
+      document.getElementById("progressBar").style.width = `${progress.toFixed(2)}%`;
+
+      let diff = target - now;
+
+      const totalSeconds = Math.floor(diff / 1000);
+
+      const seconds = totalSeconds % 60;
+      const totalMinutes = Math.floor(totalSeconds / 60);
+      const minutes = totalMinutes % 60;
+      const totalHours = Math.floor(totalMinutes / 60);
+      const hours = totalHours % 24;
+      const totalDays = Math.floor(totalHours / 24);
+
+      const months = Math.floor(totalDays / 30);
+      const days = totalDays % 30;
+
+      document.getElementById("months").innerText = months;
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }
+
+    setInterval(atualizarContagem, 1000);
+    atualizarContagem();
+  </script>
+
+</body>
+</html>
